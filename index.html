@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .bmi-container {
+      background-color: #e0f7ff;
+      padding: 30px;
+      border-radius: 15px;
+      width: 350px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+    h2 {
+      background-color: #00aaff;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 80%;
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    button {
+      background-color: #00aaff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #008fcc;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    #status {
+      font-size: 18px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bmi-container">
+    <h2>Body Mass Index (BMI)</h2>
+    <label for="weight">Weight (kg):</label>
+    <input type="number" id="weight" placeholder="Enter weight">
+
+    <label for="height">Height (cm):</label>
+    <input type="number" id="height" placeholder="Enter height">
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <div id="result"></div>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    function calculateBMI() {
+      const weight = parseFloat(document.getElementById('weight').value);
+      const heightCm = parseFloat(document.getElementById('height').value);
+
+      if (isNaN(weight) || isNaN(heightCm) || weight <= 0 || heightCm <= 0) {
+        alert("Please enter valid values for weight and height.");
+        return;
+      }
+
+      const heightM = heightCm / 100;
+      const bmi = weight / (heightM * heightM);
+      const bmiValue = bmi.toFixed(1);
+
+      document.getElementById('result').innerText = bmiValue;
+
+      let statusText = "";
+      if (bmi < 18) {
+        statusText = "Underweight BMI";
+        document.getElementById('status').style.color = "red";
+      } else if (bmi >= 18 && bmi < 25) {
+        statusText = "Normal BMI";
+        document.getElementById('status').style.color = "green";
+      } else if (bmi >= 25 && bmi < 30) {
+        statusText = "Overweight BMI";
+        document.getElementById('status').style.color = "orange";
+      } else {
+        statusText = "Obese BMI";
+        document.getElementById('status').style.color = "darkred";
+      }
+
+      document.getElementById('status').innerText = statusText;
+    }
+  </script>
+
+</body>
+</html>
